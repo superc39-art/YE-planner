@@ -208,6 +208,12 @@ label.al{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font-size:14px
 @keyframes fd{from{opacity:0}}
 @keyframes su{from{transform:translateY(48px);opacity:.5}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button.lk{color:var(--pr);font-size:14px;font-weight:600;padding:4px 0 8px;text-decoration:underline;text-underline-offset:3px}
+.cfl{margin:0 0 4px;border:1px solid var(--ln);border-radius:12px;padding:4px 12px;max-height:40vh;overflow:auto}
+.cfl li{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid var(--ln)}
+.cfl li:last-child{border-bottom:0}
+.cfl small{color:var(--mu);font-size:13px;font-variant-numeric:tabular-nums}
+.cfl small b{color:var(--tx)}
 textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;outline:0}
 @media (max-width:420px){.pgs{gap:8px}.dt h1{font-size:19px}.eg{grid-template-columns:repeat(7,1fr)}}
 
@@ -420,7 +426,7 @@ function confetti(){
   const cs=['#3182f6','#f5b70a','#e5484d','#30a46c','#8e4ec6','#7fb2ff'],P=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.2,y:Hh*.42,vx:(Math.random()-.5)*W*.028,vy:-(Math.random()*.026+.008)*Hh,s:(5+Math.random()*5)*q,c:cs[Math.random()*cs.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
   let f=0;(function t(){x.clearRect(0,0,W,Hh);P.forEach(p=>{p.vy+=Hh*.0008;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-f/120);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<120)requestAnimationFrame(t);else c.remove()})();
 }
-function closeM(){$('#ov').hidden=true;M=null;R=null}
+function closeM(){if(CH){CH=0;$('#ov').hidden=true;M=null;R=null;rest(meta.U,meta.R);toast('새 계획 저장을 취소했어요');return}$('#ov').hidden=true;M=null;R=null}
 const col=(w,a)=>`<div class="wh" data-w="${w}"><div class="pad"></div>${a.map(t=>`<div class="it">${t}</div>`).join('')}<div class="pad"></div></div>`;
 function openM(k,id,pre){
   const x=get(cur),it=id&&(k=='f'?meta.fav:k=='t'?x.t:x.p).find(i=>i.id==id),isP=k=='p';
@@ -435,6 +441,10 @@ ${isP?`<div class="chs" id="chs"></div><div class="whs">${col('ap',['AM','PM'])}
 <p class="er" id="er"></p><div class="acts end"><button class="btn" data-a="x">취소</button><button class="btn pri" data-a="sv">저장</button></div>`;
   showM();sync();if(isP)requestAnimationFrame(pos);else if(!it)$('#mn').focus();
 }
+function hardErr(){if(!M||M.k!='p')return'';if(M.rt)return M.s+M.rt.tot>1439?'루틴이 자정을 넘어 추가할 수 없습니다.':'';return M.f<=M.s?'종료 시간은 시작 시간보다 늦어야 합니다.':''}
+const curN=()=>M.rt?{s:M.s,f:M.s+M.rt.tot}:{s:M.s,f:M.f};
+const others=()=>get(cur).p.filter(i=>i.id!=M.id);
+const ovList=(N,L)=>L.filter(i=>N.s<i.f&&N.f>i.s).sort((a,b)=>a.s-b.s);
 function chk(){
   if(!M||M.k!='p')return'';
   if(M.rt){if(M.s+M.rt.tot>1439)return'루틴이 자정을 넘어 추가할 수 없습니다.';for(const p of rtPlans()){const o=get(cur).p.find(i=>p.s<i.f&&p.f>i.s);if(o)return`“${p.n}” (${tf(p.s)} ~ ${tf(p.f)})가 “${o.n}” (${tf(o.s)} ~ ${tf(o.f)})와 겹칩니다.`}return''}
@@ -446,7 +456,7 @@ function sync(){
   if(!M)return;if($('#me'))$('#me').textContent=M.e||'☑️';
   if(M.k!='p')return;
   $('#chs').innerHTML=[['s','시작',M.s],['f',M.rt?'종료(자동)':'종료',M.rt?Math.min(M.s+M.rt.tot,1439):M.f]].map(([w,l,v])=>`<button class="chip${M.act==w?' on':''}" data-a="ch" data-w="${w}"><small>${l}</small>${tf(v)}</button>`).join('');
-  const e=chk();$('#er').textContent=e;$('[data-a=sv]').disabled=!!e;
+  const e=chk();$('#er').textContent=e;$('[data-a=sv]').disabled=!!hardErr();
   if(M.rt&&$('#pv'))$('#pv').innerHTML=rtPlans().map(p=>`<li class="row"><span class="ic" style="display:inline-flex;align-items:center;justify-content:center">${p.e||'☑️'}</span><div class="tx"><span>${esc(p.n)}</span><small>${tf(p.s)} ~ ${tf(p.f)}</small></div></li>`).join('');
 }
 function hl(el){const i=Math.round(el.scrollTop/H);[...el.querySelectorAll('.it')].forEach((n,j)=>n.classList.toggle('on',j==i))}
@@ -506,6 +516,11 @@ document.addEventListener('click',e=>{
     case'thm':setTheme('mode',a.v);break;
     case'tset':setTheme('id',a.v);if(a.v=='custom')openCustom();break;
     case'cfo':openCustom();break;
+    case'cfA':{const{P,N,L}=CF,A=planAdj(L,N),ov=ovList(N,L),ex=A.ch.filter(c=>!ov.some(o=>o.id==c.id));if(ex.length)cascadeAsk('A',A,ex);else commitPlan(P,N,A.ch);break}
+    case'cfB':{const{P,N,L}=CF,B=planPush(L,N);if(!B.ok)break;if(B.ch.length)cascadeAsk('B',B,B.ch);else commitPlan(P,B.N,[]);break}
+    case'cfGo':{const{P,N,L}=CF,S=a.v=='A'?planAdj(L,N):planPush(L,N);if(S.ok)commitPlan(P,S.N,S.ch);break}
+    case'cfM':{const{P,N,L}=CF,first=ovList(N,L)[0];commitPlan(P,N,[],1);CH=1;openM('p',first.id);$('#er').textContent=chk()||'시간을 고친 뒤 저장하세요.';break}
+    case'cfBack':reopenP(CF.P);break;
     case'cfs':{const v=a.k=='dark'?a.v=='true':a.k=='sh'?+a.v:a.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x==b));cfSet(a.k,v);break}
     case'cfreset':{const s=thGet();s.c={...CDEF};s.id='custom';try{localStorage.setItem('planner.theme',JSON.stringify(s))}catch(x){}applyTheme();render();openCustom(1);break}
     case'ft':$('#nt').focus();break;
@@ -557,8 +572,10 @@ document.addEventListener('click',e=>{
     case'pe':if(R){const it=R.items.find(i=>i.id==R.ei);if(it){it.e=a.e;drawRI()}$('#eg').hidden=true;break}M.e=a.e;sync();$('#eg').hidden=true;break;
     case'ch':if(!M.rt)M.act=a.w;sync();pos();break;
     case'sv':{
-      if(M.rt)return applyRt();const n=$('#mn').value.trim();
+      if(M.rt){if(hardErr())return;const P={rt:M.rt,s:M.s,am:alGet()},N=curN(),L=others();if(ovList(N,L).length)return openConflict(P,N,L);commitPlan(P,N,[]);break}
+      const n=$('#mn').value.trim();
       if(!n){$('#er').textContent='이름을 입력하세요.';$('#mn').focus();return}
+      if(M.k=='p'){if(hardErr())return;const P={k:'p',id:M.id,n,e:M.e,s:M.s,f:M.f,am:alGet()},N=curN(),L=others();if(ovList(N,L).length)return openConflict(P,N,L);commitPlan(P,N,[]);break}
       if(chk())return;
       if(M.k=='f'){const L=meta.fav;let it=M.id&&L.find(i=>i.id==M.id);if(!it){it={id:uid()};L.push(it)}it.n=n;it.e=M.e;save();closeM();render();break}const x=mut(cur),L=M.k=='t'?x.t:x.p;let it=M.id&&L.find(i=>i.id==M.id);
       if(!it){it={id:uid(),d:false};L.push(it)}
@@ -572,6 +589,53 @@ function snap(k){meta.U.push({k,s:JSON.stringify(get(k))});if(meta.U.length>100)
 function rest(from,to){const e=from.pop();if(!e)return;to.push({k:e.k,s:JSON.stringify(get(e.k))});const v=JSON.parse(e.s);if(v.t.length||v.p.length)db[e.k]=v;else delete db[e.k];cur=e.k;view='day';save();render()}
 const mins=i=>Math.round((parseFloat(i.v)||0)*(i.u=='h'?60:1));
 const dur=m=>m>=60?Math.floor(m/60)+'시간'+(m%60?' '+m%60+'분':''):m+'분';
+let CF=null,CH=0;
+function bat(w){const c=String(w).replace(/[”"')\s]+$/,'').slice(-1),k=c.charCodeAt(0);if(k>=0xAC00&&k<=0xD7A3)return(k-0xAC00)%28;if(k>=0x3131&&k<=0x314E)return 21;if(/[0-9]/.test(c))return[21,8,0,16,0,0,1,8,8,0][+c];return 0}
+const jo=(w,a,b)=>w+(b=='로'?(bat(w)==0||bat(w)==8?'로':'으로'):(bat(w)?a:b));
+function planAdj(L,N){
+  const ps=L.map(p=>({id:p.id,n:p.n,s:p.s,f:p.f,os:p.s,of:p.f}));let bd=N.s;
+  ps.filter(p=>p.os<N.s).sort((a,b)=>b.s-a.s).forEach(p=>{if(p.f>bd){const d=p.f-bd;p.s-=d;p.f-=d}bd=Math.min(bd,p.s)});
+  bd=N.f;ps.filter(p=>p.os>=N.s).sort((a,b)=>a.s-b.s).forEach(p=>{if(p.s<bd){const d=bd-p.s;p.s+=d;p.f+=d}bd=Math.max(bd,p.f)});
+  const ch=ps.filter(p=>p.s!=p.os);return{ok:ch.every(p=>p.s>=0&&p.f<=1439),ch,N};
+}
+function planPush(L,N){const ov=ovList(N,L);if(!ov.length)return{ok:true,ch:[],N};const e=Math.max(...ov.map(i=>i.f)),N2={s:e,f:N.f+(e-N.s)};if(N2.f>1439)return{ok:false,ch:[],N:N2};const r=planAdj(L,N2);return{...r,ok:r.ok&&N2.f<=1439}}
+const ovd=(N,i)=>Math.min(N.f,i.f)-Math.max(N.s,i.s);
+function openConflict(P,N,L){
+  M=null;R=null;CF={P,N,L};const ov=ovList(N,L),A=planAdj(L,N),B=planPush(L,N),who=P.rt?'루틴을':'이 계획을';
+  const head=ov.map(i=>`“${esc(i.n)}” (${tf(i.s)} ~ ${tf(i.f)})와 ${dur(ovd(N,i))} 겹칩니다.`).join('<br>');
+  const dir=A.ch.filter(c=>ov.some(o=>o.id==c.id));
+  const main=A.ok?dir.map(c=>`“${esc(c.n)}”의 시간을 <b>${tf(c.s)} ~ ${jo(tf(c.f),'으로','로')}</b> ${c.s<c.os?'앞당길까요':'미룰까요'}?`).join('<br>')
+    :B.ok?`겹치는 일정을 자정 전으로 더 당길 수 없어요. 대신 ${who} <b>${tf(B.N.s)} ~ ${jo(tf(B.N.f),'으로','로')}</b> 미룰까요?`:'자정을 넘어가서 자동으로 조정할 수 없어요. 직접 설정해 주세요.';
+  $('#bd').innerHTML=`<div class="sht"><h3>시간이 겹쳐요</h3><button class="ib" data-a="x" aria-label="닫기">✕</button></div>
+<p class="er" style="margin:0 0 12px">${head}</p><p style="margin:0 0 10px;line-height:1.6">${main}</p>
+${A.ok&&B.ok?`<button class="lk" data-a="cfB">대신 ${who} ${tf(B.N.s)} ~ ${jo(tf(B.N.f),'으로','로')} 미루기</button>`:''}
+<div class="acts end"><button class="btn" data-a="cfBack">돌아가기</button><button class="btn" data-a="cfM">“${esc(ov[0].n)}” 직접 설정하기</button>${A.ok?'<button class="btn pri" data-a="cfA">저장</button>':B.ok?'<button class="btn pri" data-a="cfB">미루기</button>':''}</div>`;
+  showM();
+}
+function cascadeAsk(k,S,ex){
+  const back=ex.filter(c=>c.s<c.os),fwd=ex.filter(c=>c.s>c.os),ov=ovList(CF.N,CF.L),nm=ov.length?`“${esc(ov[0].n)}”`:'이 계획',nmo=ov.length?jo(`“${esc(ov[0].n)}”`,'을','를'):'이 계획을';
+  const q=[back.length?`${k=='A'?nmo+' 당기면 앞 일정과 겹쳐요. ':''}이 일정 전의 일정 ${back.length}개도 모두 함께 당길까요?`:'',fwd.length?`${k=='B'?'미루면 뒤 일정과 겹쳐요. ':''}뒤 일정 ${fwd.length}개도 모두 함께 미룰까요?`:''].filter(Boolean).join('<br>');
+  const all=[...S.ch].sort((a,b)=>a.os-b.os);
+  $('#bd').innerHTML=`<div class="sht"><h3>다른 일정도 옮겨야 해요</h3><button class="ib" data-a="x" aria-label="닫기">✕</button></div>
+<p style="margin:0 0 10px;line-height:1.6">${q}</p>
+<ul class="cfl">${k=='B'?`<li><b>${CF.P.rt?'🔁 '+esc(CF.P.rt.n):esc(CF.P.n)}</b><small>${tf(CF.N.s)} ~ ${tf(CF.N.f)} → <b>${tf(S.N.s)} ~ ${tf(S.N.f)}</b></small></li>`:''}${all.map(c=>`<li><b>${esc(c.n)}</b><small>${tf(c.os)} ~ ${tf(c.of)} → <b>${tf(c.s)} ~ ${tf(c.f)}</b></small></li>`).join('')}</ul>
+<div class="acts end"><button class="btn" data-a="cfBack">돌아가기</button><button class="btn" data-a="cfM">직접 설정하기</button><button class="btn pri" data-a="cfGo" data-v="${k}">모두 ${back.length&&!fwd.length?'당기기':fwd.length&&!back.length?'미루기':'옮기기'}</button></div>`;
+  showM();
+}
+function commitPlan(P,N,ch,quiet){
+  CH=0;const x=mut(cur);(ch||[]).forEach(c=>{const o=x.p.find(i=>i.id==c.id);if(o){o.s=c.s;o.f=c.f}});
+  const tail=ch&&ch.length?` 다른 일정 ${ch.length}개 시간도 조정했어요.`:'';
+  if(P.rt){let t=N.s;const ps=P.rt.items.map(i=>{const q={id:uid(),n:i.n,e:i.e,d:false,s:t,f:t+i.m};if(P.am!=null)q.a=P.am;t=q.f;return q});x.p.push(...ps);save();closeM();view='day';render();
+    if(!quiet){if(P.am!=null)calAdd(ps,cur);else toast(`“${P.rt.n}” 루틴을 추가했어요.${tail}`,tail?{l:'되돌리기',f:()=>rest(meta.U,meta.R)}:null)}return}
+  let it=P.id&&x.p.find(i=>i.id==P.id);if(!it){it={id:uid(),d:false};x.p.push(it)}
+  it.n=P.n;it.e=P.e;it.s=N.s;it.f=N.f;if(P.am!=null)it.a=P.am;else delete it.a;
+  save();closeM();render();if(quiet)return;if(P.am!=null)calAdd([it],cur);else if(tail)toast(`저장했어요.${tail}`,{l:'되돌리기',f:()=>rest(meta.U,meta.R)});
+}
+function reopenP(P){
+  if(P.rt)openRA(P.rt.id);else openM('p',P.id||null,{n:P.n,e:P.e});if(!M)return;
+  M.s=P.s;if(!P.rt)M.f=P.f;M.e=P.e;const mn=$('#mn');if(mn)mn.value=P.n;
+  const c=$('#alc');if(c){c.checked=P.am!=null;if(P.am!=null)$('#ala').value=P.am}sync();requestAnimationFrame(pos);
+}
 function rtPlans(){let t=M.s;return M.rt.items.map(i=>{const p={id:uid(),n:i.n,e:i.e,d:false,s:t,f:t+i.m};t=p.f;return p})}
 function applyRt(){if(chk())return;const ps=rtPlans(),n=M.rt.n,am=alGet();if(am!=null)ps.forEach(p=>p.a=am);mut(cur).p.push(...ps);save();closeM();view='day';render();if(am!=null)calAdd(ps,cur);else toast(`“${n}” 루틴을 추가했습니다.`)}
 function rWeek(){
@@ -643,7 +707,7 @@ function openR(id){
 function openRA(id){
   const r=meta.rt.find(x=>x.id==id);if(!r)return;
   const x=get(cur),tot=r.items.reduce((q,i)=>q+i.m,0),s=Math.min(x.p.length?Math.max(...x.p.map(i=>i.f)):420,1438);R=null;
-  M={k:'p',id:'',n:'',e:'',s,f:Math.min(s+tot,1439),act:'s',rt:{n:r.n,items:r.items,tot}};
+  M={k:'p',id:'',n:'',e:'',s,f:Math.min(s+tot,1439),act:'s',rt:{id:r.id,n:r.n,items:r.items,tot}};
   $('#bd').innerHTML=`<div class="sht"><h3>🔁 ${esc(r.n)}</h3><button class="ib" data-a="x" aria-label="닫기">✕</button></div><p class="hint" style="margin:0">시작 시간만 정하면 나머지는 자동 계산됩니다. 총 ${dur(tot)}.</p><div class="chs" id="chs"></div><div class="whs">${col('ap',['AM','PM'])}${col('h',Array.from({length:12},(_,i)=>i+1))}${col('m',Array.from({length:60},(_,i)=>pad(i)))}</div>${alUI(false,10)}<ul id="pv"></ul><p class="er" id="er"></p><div class="acts end"><button class="btn" data-a="x">취소</button><button class="btn pri" data-a="sv">이 날짜에 추가</button></div>`;
   showM();sync();requestAnimationFrame(pos);
 }
