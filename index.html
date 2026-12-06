@@ -214,6 +214,56 @@ button.lk{color:var(--pr);font-size:14px;font-weight:600;padding:4px 0 8px;text-
 .cfl li:last-child{border-bottom:0}
 .cfl small{color:var(--mu);font-size:13px;font-variant-numeric:tabular-nums}
 .cfl small b{color:var(--tx)}
+/* 루틴 머리줄 */
+.rgh{display:flex;align-items:center;gap:10px;padding:12px 2px 8px;margin-top:4px}
+.rgt{flex:1;min-width:0;display:flex;flex-direction:column}
+.rgt b{font-size:15px}.rgt small{color:var(--mu);font-size:12.5px}
+.btn.rgb{padding:7px 12px;font-size:13.5px;white-space:nowrap;flex:none}
+/* 루틴 실행 화면 */
+.run{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;background-color:var(--bg);background-image:var(--bgi);background-size:var(--bgs);color:var(--tx);padding:calc(env(safe-area-inset-top,0px) + 10px) 18px calc(env(safe-area-inset-bottom,0px) + 18px);overflow:auto;animation:fd .2s ease-out}
+.rn-top{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:520px;width:100%;margin:0 auto}
+.rn-x{min-width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:2px;color:var(--mu);font-size:20px;padding:0 6px}
+.rn-x svg{width:22px;height:22px}.rn-x span{font-size:14px}
+.rn-xr{font-size:22px}
+.rn-tt{text-align:center;display:flex;flex-direction:column;min-width:0}
+.rn-tt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rn-tt small{color:var(--mu);font-size:12px}
+.rn-pg{display:flex;gap:5px;max-width:520px;width:100%;margin:12px auto 0}
+.rn-pg i{flex:1;height:4px;border-radius:4px;background:var(--sh)}
+.rn-pg i.d{background:var(--pr)}.rn-pg i.s{background:var(--mu);opacity:.45}.rn-pg i.c{background:var(--pr);opacity:.45}
+.rn-mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:16px 0;min-height:420px}
+.rn-time{font-size:clamp(52px,16vw,76px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+.rn-time.over{color:var(--dn)}
+.paused .rn-time{opacity:.45;animation:blink 1.4s ease-in-out infinite}
+@keyframes blink{50%{opacity:.2}}
+.rn-ic{font-size:clamp(96px,30vw,132px);line-height:1.15;margin:22px 0 8px}
+.rn-nm{font-size:22px;font-weight:700;margin-bottom:28px;word-break:keep-all;font-family:var(--hf)}
+.rn-bt{display:flex;align-items:center;gap:22px}
+.rn-b{width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cbg);border:var(--bw) solid var(--bc);box-shadow:var(--shb);color:var(--tx)}
+.rn-b svg{width:24px;height:24px}
+.rn-b.rn-ok{width:78px;height:78px;background:var(--pbg);color:var(--on);border-color:transparent;box-shadow:var(--shf)}
+.rn-b.rn-ok svg{width:36px;height:36px}
+.rn-b:active{transform:scale(.93)}
+.rn-end{margin-top:22px;color:var(--mu);font-size:13px;font-variant-numeric:tabular-nums}
+.rn-plan{color:var(--mu);font-size:12px;opacity:.8;margin-top:2px}
+.rn-nx{text-align:center;color:var(--mu);font-size:13px;padding:8px 0}
+.rn-cf{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:2;padding:24px}
+.rn-cfb{background:var(--sbg);color:var(--tx);border:var(--bw) solid var(--bc);border-radius:var(--r);padding:20px;width:100%;max-width:320px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+.rn-cfb p{font-size:17px;font-weight:650;margin-bottom:14px}
+.rn-sum{max-width:460px;width:100%;margin:0 auto;text-align:center;padding-top:20px}
+.rn-sum .rn-ic{margin:10px 0 0;font-size:84px}.rn-sum h2{font-size:22px;margin:6px 0 4px}.rn-sum>p{color:var(--mu);margin-bottom:14px}
+.rn-sum .cfl{text-align:left}
+/* 플로팅 창 */
+.flt{position:fixed;z-index:18;width:168px;height:58px;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:min(var(--r),16px);background:var(--sbg);color:var(--tx);border:var(--bw) solid var(--bc);box-shadow:0 8px 24px rgba(0,0,0,.22);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);touch-action:none;-webkit-user-select:none;user-select:none;cursor:grab}
+.flt:active{cursor:grabbing}
+.flt .fi{font-size:28px;line-height:1;flex:none}
+.flt .fx{display:flex;flex-direction:column;min-width:0}
+.flt small{font-size:11px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flt b{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.flt b.over{color:var(--dn)}
+.flt.c-tl,.flt.c-tr{top:calc(env(safe-area-inset-top,0px) + 8px)}
+.flt.c-bl,.flt.c-br{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
+.flt.c-tl,.flt.c-bl{left:12px}
+.flt.c-tr,.flt.c-br{right:12px}
 textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;outline:0}
 @media (max-width:420px){.pgs{gap:8px}.dt h1{font-size:19px}.eg{grid-template-columns:repeat(7,1fr)}}
 
@@ -324,6 +374,8 @@ html[data-st=aurora] .hero.done{background:linear-gradient(135deg,rgba(165,243,2
 <button class="fab" id="fab" data-a="fab" aria-label="추가" hidden>＋</button>
 <nav class="tb" aria-label="메뉴"><div id="tabs"></div></nav>
 <div class="ts" id="ts" role="status" hidden></div>
+<div class="run" id="run" role="dialog" aria-modal="true" aria-label="루틴 실행" hidden></div>
+<div class="flt c-br" id="flt" role="button" tabindex="0" aria-label="루틴 실행 화면 열기" hidden></div>
 <script>
 const K='planner.v1',H=40,DAYS='일월화수목금토',$=s=>document.querySelector(s);
 const EM='📚 💻 ✍️ 📖 🧹 🍳 🍽️ ☕ 🛒 🚿 🪥 💊 🏃 🏋️ 🚴 🧘 🛏️ 😴 📞 ✉️ 💼 📝 🎧 🎮 🎬 🎵 🧺 🐶 🌿 🚗 🚌 🛍️ 💰 🎯 💡 🔧 🏠 🎂 ✈️ 🩺 🍎 🥗 💧 🎨 📷 🧠 ❤️ ⭐ 🔥'.split(' ');
@@ -332,7 +384,7 @@ let db={};try{db=JSON.parse(localStorage.getItem(K))||{}}catch(e){try{localStora
 try{if(!localStorage.getItem('planner.bak0')&&localStorage.getItem(K))localStorage.setItem('planner.bak0',localStorage.getItem(K))}catch(e){}
 let meta={fav:[],rt:[],memo:{},U:[],R:[]};
 try{const m=JSON.parse(localStorage.getItem(MK));if(m&&typeof m=='object')meta={...meta,...m}}catch(e){}
-['fav','rt','U','R'].forEach(k=>{if(!Array.isArray(meta[k]))meta[k]=[]});if(!meta.memo||typeof meta.memo!='object')meta.memo={};
+['fav','rt','U','R'].forEach(k=>{if(!Array.isArray(meta[k]))meta[k]=[]});if(!meta.memo||typeof meta.memo!='object')meta.memo={};if(!meta.runs||typeof meta.runs!='object'||Array.isArray(meta.runs))meta.runs={};
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
@@ -381,7 +433,7 @@ ${hero(x)}
 ${(x.t.length||x.p.length)&&tipOn()?'<div class="tip">👆 밀면 삭제 · 길게 누르면 메뉴<button data-a="tipok">알겠어요</button></div>':''}
 <section><div class="sh"><h2>체크리스트</h2></div><ul>${x.t.map(i=>row('t',i,'')).join('')||empty('📝','아직 할 일이 없어요','오늘 꼭 해야 할 일을 적어 두세요','ft','할 일 쓰기')}</ul>
 <div class="add"><input id="nt" placeholder="새 할 일" maxlength="80" autocomplete="off"><button class="btn pri" data-a="addt">추가</button></div></section>
-<section><div class="sh"><h2>하루 계획표</h2></div><ul>${ps.map(i=>row('p',i,tf(i.s)+' ~ '+tf(i.f)+alTx(i.a))).join('')||empty('🗓️','시간별 계획이 비어 있어요','즐겨찾기나 루틴으로 한 번에 채울 수도 있어요','fab','계획 추가')}</ul></section>
+<section><div class="sh"><h2>하루 계획표</h2></div><ul>${(()=>{const GR=groups(cur),gi={},AC=actMap(cur);GR.forEach(g=>gi[g.ps[0].id]=g);return ps.map(i=>(gi[i.id]?ghead(gi[i.id]):'')+row('p',i,tf(i.s)+' ~ '+tf(i.f)+alTx(i.a)+(AC[i.id]?` · 실제 ${AC[i.id].st=='skip'?'건너뜀':hms(AC[i.id].act)}`:''))).join('')})()||empty('🗓️','시간별 계획이 비어 있어요','즐겨찾기나 루틴으로 한 번에 채울 수도 있어요','fab','계획 추가')}</ul></section>
 <section><div class="sh"><h2>하루 메모</h2><button class="btn" data-a="mc">지우기</button></div><textarea id="mm" placeholder="메모를 남겨 보세요. 자동으로 저장됩니다." maxlength="5000">${esc(meta.memo[cur]||'')}</textarea></section>`;
   $('#nt').value=old;
 }
@@ -513,6 +565,15 @@ document.addEventListener('click',e=>{
     case'v':view=a.v;if(view=='cal'){const d=parse(cur);cal={y:d.getFullYear(),m:d.getMonth()}}render();window.scrollTo(0,0);break;
     case'step':go(+a.n);break;
     case'fab':openAdd();break;
+    case'rstart':runStart(a.g);break;
+    case'rdone':runNext('done');break;
+    case'rskip':runNext('skip');break;
+    case'rpause':runPause();break;
+    case'rmin':runView('float');break;
+    case'rx':$('#rcf').hidden=false;break;
+    case'rcfno':$('#rcf').hidden=true;break;
+    case'rcfok':runFinish('ended');break;
+    case'rclose':$('#run').hidden=true;$('#run').innerHTML='';document.body.style.overflow='';break;
     case'thm':setTheme('mode',a.v);break;
     case'tset':setTheme('id',a.v);if(a.v=='custom')openCustom();break;
     case'cfo':openCustom();break;
@@ -538,7 +599,7 @@ document.addEventListener('click',e=>{
     case'copy':openCopy();break;
     case'cp':{const s=get(a.d),x=mut(cur);let sk=0;
       s.t.forEach(i=>x.t.push({id:uid(),n:i.n,e:i.e,d:false}));
-      s.p.forEach(i=>{if(x.p.some(o=>i.s<o.f&&i.f>o.s))sk++;else x.p.push({id:uid(),n:i.n,e:i.e,s:i.s,f:i.f,d:false})});
+      const gm={};s.p.forEach(i=>{if(x.p.some(o=>i.s<o.f&&i.f>o.s))sk++;else{const q={id:uid(),n:i.n,e:i.e,s:i.s,f:i.f,d:false};if(i.rg){q.rg=gm[i.rg]||(gm[i.rg]=uid());q.rn=i.rn}x.p.push(q)}});
       save();closeM();render();toast(sk?`겹치는 계획 ${sk}개는 건너뛰고 복사했습니다.`:'복사했습니다.');break}
     case'cm':{const d=new Date(cal.y,cal.m+ +a.n,1);cal={y:d.getFullYear(),m:d.getMonth()};render();break}
     case'ctoday':{const d=new Date();cal={y:d.getFullYear(),m:d.getMonth()};render();break}
@@ -625,7 +686,7 @@ function cascadeAsk(k,S,ex){
 function commitPlan(P,N,ch,quiet){
   CH=0;const x=mut(cur);(ch||[]).forEach(c=>{const o=x.p.find(i=>i.id==c.id);if(o){o.s=c.s;o.f=c.f}});
   const tail=ch&&ch.length?` 다른 일정 ${ch.length}개 시간도 조정했어요.`:'';
-  if(P.rt){let t=N.s;const ps=P.rt.items.map(i=>{const q={id:uid(),n:i.n,e:i.e,d:false,s:t,f:t+i.m};if(P.am!=null)q.a=P.am;t=q.f;return q});x.p.push(...ps);save();closeM();view='day';render();
+  if(P.rt){let t=N.s;const gid=uid();const ps=P.rt.items.map(i=>{const q={id:uid(),n:i.n,e:i.e,d:false,s:t,f:t+i.m,rg:gid,rn:P.rt.n};if(P.am!=null)q.a=P.am;t=q.f;return q});x.p.push(...ps);save();closeM();view='day';render();
     if(!quiet){if(P.am!=null)calAdd(ps,cur);else toast(`“${P.rt.n}” 루틴을 추가했어요.${tail}`,tail?{l:'되돌리기',f:()=>rest(meta.U,meta.R)}:null)}return}
   let it=P.id&&x.p.find(i=>i.id==P.id);if(!it){it={id:uid(),d:false};x.p.push(it)}
   it.n=P.n;it.e=P.e;it.s=N.s;it.f=N.f;if(P.am!=null)it.a=P.am;else delete it.a;
@@ -637,7 +698,7 @@ function reopenP(P){
   const c=$('#alc');if(c){c.checked=P.am!=null;if(P.am!=null)$('#ala').value=P.am}sync();requestAnimationFrame(pos);
 }
 function rtPlans(){let t=M.s;return M.rt.items.map(i=>{const p={id:uid(),n:i.n,e:i.e,d:false,s:t,f:t+i.m};t=p.f;return p})}
-function applyRt(){if(chk())return;const ps=rtPlans(),n=M.rt.n,am=alGet();if(am!=null)ps.forEach(p=>p.a=am);mut(cur).p.push(...ps);save();closeM();view='day';render();if(am!=null)calAdd(ps,cur);else toast(`“${n}” 루틴을 추가했습니다.`)}
+function applyRt(){if(chk())return;const ps=rtPlans(),gid=uid();ps.forEach(q=>{q.rg=gid;q.rn=M.rt.n});const n=M.rt.n,am=alGet();if(am!=null)ps.forEach(p=>p.a=am);mut(cur).p.push(...ps);save();closeM();view='day';render();if(am!=null)calAdd(ps,cur);else toast(`“${n}” 루틴을 추가했습니다.`)}
 function rWeek(){
   const d=parse(cur),T=key(new Date()),a=new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7),b=new Date(a.getFullYear(),a.getMonth(),a.getDate()+6);
   let h=`<div class="dh"><button class="ib" data-a="step" data-n="-7" aria-label="이전 주">‹</button><div class="dt"><h1>주간 보기</h1><p>${a.getMonth()+1}월 ${a.getDate()}일 ~ ${b.getMonth()+1}월 ${b.getDate()}일</p></div><button class="ib" data-a="step" data-n="7" aria-label="다음 주">›</button></div><div class="acts"><button class="btn" data-a="today">이번 주</button></div>`;
@@ -718,7 +779,7 @@ function openPick(f){
 }
 function okDb(o){return o&&typeof o=='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&v&&Array.isArray(v.t)&&Array.isArray(v.p)&&v.t.every(i=>i&&typeof i.n=='string'&&typeof i.id=='string')&&v.p.every(i=>i&&typeof i.n=='string'&&typeof i.id=='string'&&Number.isFinite(i.s)&&Number.isFinite(i.f)))}
 async function exp(){
-  const j=JSON.stringify({app:'planner',v:1,at:new Date().toISOString(),db,meta:{fav:meta.fav,rt:meta.rt,memo:meta.memo},theme:(()=>{try{return JSON.parse(localStorage.getItem('planner.theme'))}catch(e){return null}})()},null,1),f='planner-backup-'+key(new Date())+'.json';
+  const j=JSON.stringify({app:'planner',v:1,at:new Date().toISOString(),db,meta:{fav:meta.fav,rt:meta.rt,memo:meta.memo,runs:meta.runs},theme:(()=>{try{return JSON.parse(localStorage.getItem('planner.theme'))}catch(e){return null}})()},null,1),f='planner-backup-'+key(new Date())+'.json';
   try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:f,data:j});return}}catch(e){if(e&&e.code=='declined')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=f;a.click();toast('백업 파일을 내보냈습니다.');
 }
@@ -729,7 +790,7 @@ function imp(f){
     const m=o.meta||{},fv=Array.isArray(m.fav)?m.fav.filter(x=>x&&typeof x.n=='string'&&x.id):[],rt=Array.isArray(m.rt)?m.rt.filter(x=>x&&typeof x.n=='string'&&x.id&&Array.isArray(x.items)&&x.items.every(i=>i&&typeof i.n=='string'&&Number.isFinite(i.m))):[];
     const go=()=>{try{
     localStorage.setItem('planner.prev',JSON.stringify({db,meta}));
-    db=o.db;meta={fav:fv,rt:rt,memo:m.memo&&typeof m.memo=='object'&&!Array.isArray(m.memo)?m.memo:{},U:[],R:[],ts:{}};save();render();toast('복원했습니다.')}catch(e){toast('복원하지 못했습니다. 저장 공간을 확인하세요.')}};ask('백업 파일로 복원하면 현재 데이터가 덮어써집니다. 계속할까요? 현재 데이터는 이 브라우저에 한 번 자동 보관됩니다.',go,'복원');
+    db=o.db;meta={fav:fv,rt:rt,memo:m.memo&&typeof m.memo=='object'&&!Array.isArray(m.memo)?m.memo:{},U:[],R:[],ts:{},runs:m.runs&&typeof m.runs=='object'&&!Array.isArray(m.runs)?m.runs:(meta.runs||{})};save();render();toast('복원했습니다.')}catch(e){toast('복원하지 못했습니다. 저장 공간을 확인하세요.')}};ask('백업 파일로 복원하면 현재 데이터가 덮어써집니다. 계속할까요? 현재 데이터는 이 브라우저에 한 번 자동 보관됩니다.',go,'복원');
   }catch(e){toast('복원하지 못했습니다. 올바른 백업 파일인지 확인하세요. 기존 데이터는 그대로입니다.')}};
   r.readAsText(f);
 }
@@ -752,7 +813,109 @@ document.addEventListener('pointerup',()=>{
   if(!dg)return;dg.style.opacity='';const ids=[...$('#ri').children].map(x=>x.dataset.id);
   R.items.sort((a,b)=>ids.indexOf(a.id)-ids.indexOf(b.id));dg=null;
 });
-(()=>{const d=new Date();cal={y:d.getFullYear(),m:d.getMonth()};render()})();
+/* ===== 루틴 실행 타이머 =====
+   계획 데이터(db)는 시간을 절대 바꾸지 않음. 진행 상태는 planner.run, 실행 기록은 meta.runs에 따로 저장 */
+const RK='planner.run';let RUN=null,RT=null;
+try{RUN=JSON.parse(localStorage.getItem(RK))}catch(e){RUN=null}
+if(RUN&&(!Array.isArray(RUN.items)||!RUN.items.length||!Number.isFinite(RUN.start)))RUN=null;
+function runSave(){try{RUN?localStorage.setItem(RK,JSON.stringify(RUN)):localStorage.removeItem(RK)}catch(e){}}
+function groups(k){
+  const ps=[...get(k).p].sort((a,b)=>a.s-b.s),G=[],by={},used=new Set();
+  ps.forEach(p=>{if(p.rg){if(!by[p.rg]){by[p.rg]={gid:p.rg,rn:p.rn||'루틴',ps:[]};G.push(by[p.rg])}by[p.rg].ps.push(p);used.add(p.id)}});
+  meta.rt.forEach(r=>{const its=r.items||[];if(its.length<2)return;
+    for(let i=0;i+its.length<=ps.length;i++){const seq=ps.slice(i,i+its.length);if(seq.some(p=>used.has(p.id)))continue;
+      if(seq.every((p,j)=>p.n==its[j].n&&(j==0||p.s==seq[j-1].f))){G.push({gid:'auto-'+seq[0].id,rn:r.n,ps:seq});seq.forEach(p=>used.add(p.id));i+=its.length-1}}});
+  return G.sort((a,b)=>a.ps[0].s-b.ps[0].s);
+}
+function actMap(k){const o={};(meta.runs[k]||[]).forEach(r=>(r.items||[]).forEach(it=>o[it.id]=it));return o}
+const hms=ms=>{let s=Math.max(0,Math.floor(ms/1000));const hh=Math.floor(s/3600),mm=Math.floor(s%3600/60),ss=s%60;return(hh?hh+':'+pad(mm):pad(mm))+':'+pad(ss)};
+const clk=ms=>{const d=new Date(ms);return tf(d.getHours()*60+d.getMinutes())};
+function ghead(g){const s=g.ps[0].s,f=g.ps[g.ps.length-1].f,on=RUN&&RUN.gid==g.gid&&RUN.day==cur,lg=(meta.runs[cur]||[]).filter(r=>r.gid==g.gid).slice(-1)[0];
+  const sum=lg?` · 최근 실행 ${hms(lg.items.reduce((q,i)=>q+(i.st=='skip'?0:i.act),0))}`:'';
+  return`<li class="rgh"><div class="rgt"><b>🔁 ${esc(g.rn)}</b><small>${g.ps.length}개 활동 · ${tf(s)} ~ ${tf(f)}${sum}</small></div><button class="btn pri rgb" data-a="rstart" data-g="${esc(g.gid)}">${on?'▶ 진행 중':'▶ 시작하기'}</button></li>`}
+const now=()=>Date.now();
+function cElapsed(){if(!RUN)return 0;return Math.max(0,(RUN.pausedAt||now())-RUN.start-RUN.paused)}
+function runStart(gid){
+  if(RUN&&RUN.gid==gid&&RUN.day==cur)return runView('full');
+  const g=groups(cur).find(x=>x.gid==gid);if(!g)return toast('루틴을 찾지 못했어요.');
+  const go=()=>{if(RUN)runFinish('ended',1);
+    RUN={gid,day:cur,rn:g.rn,items:g.ps.map(p=>({id:p.id,n:p.n,e:p.e||'',m:p.f-p.s,s:p.s,f:p.f})),i:0,start:now(),paused:0,pausedAt:null,at:now(),log:[],view:'full'};
+    runSave();runView('full');render()};
+  if(RUN){ask(`“${esc(RUN.rn)}” 루틴이 진행 중이에요. 종료하고 “${esc(g.rn)}”을(를) 시작할까요?`,go,'시작');return}
+  go();
+}
+function runNext(st){
+  if(!RUN)return;const it=RUN.items[RUN.i],t=now(),act=cElapsed();
+  RUN.log.push({id:it.id,n:it.n,e:it.e,plan:it.m,act,st,t0:RUN.start,t1:t});
+  if(st=='done'){const x=db[RUN.day],p=x&&x.p.find(q=>q.id==it.id);if(p&&!p.d){snap(RUN.day);p.d=true;save()}}
+  RUN.i++;
+  if(RUN.i>=RUN.items.length)return runFinish('done');
+  RUN.start=t;RUN.paused=0;RUN.pausedAt=null;runSave();drawRun();render();
+}
+function runPause(){if(!RUN)return;if(RUN.pausedAt){RUN.paused+=now()-RUN.pausedAt;RUN.pausedAt=null}else RUN.pausedAt=now();runSave();drawRun()}
+function runFinish(st,silent){
+  if(!RUN)return;const r=RUN;
+  if(st=='ended'&&r.i<r.items.length&&cElapsed()>1000){const it=r.items[r.i];r.log.push({id:it.id,n:it.n,e:it.e,plan:it.m,act:cElapsed(),st:'stop',t0:r.start,t1:now()})}
+  if(r.log.length){(meta.runs[r.day]=meta.runs[r.day]||[]).push({gid:r.gid,rn:r.rn,at:r.at,end:now(),st,items:r.log});save()}
+  RUN=null;runSave();clearInterval(RT);RT=null;$('#flt').hidden=true;
+  if(st=='done'&&!silent){drawSummary(r);confetti()}else{$('#run').hidden=true;$('#run').innerHTML='';document.body.style.overflow='';if(!silent)toast('루틴을 종료했어요.')}
+  render();
+}
+function runView(v){if(!RUN)return;RUN.view=v;runSave();
+  if(v=='full'){$('#flt').hidden=true;$('#ts').hidden=true;$('#run').hidden=false;document.body.style.overflow='hidden';drawRun()}
+  else{$('#run').hidden=true;$('#run').innerHTML='';document.body.style.overflow='';drawFlt();$('#flt').hidden=false}
+  if(!RT)RT=setInterval(tick,250);tick();
+}
+const SVGI={chk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  pau:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.3"/><rect x="14" y="5" width="4" height="14" rx="1.3"/></svg>',
+  ply:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  skp:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 6.2v11.6a.9.9 0 0 0 1.4.75l8.3-5.8a.9.9 0 0 0 0-1.5L6.4 5.45A.9.9 0 0 0 5 6.2z"/><rect x="16.5" y="5.5" width="2.8" height="13" rx="1.1"/></svg>',
+  min:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>'};
+function drawRun(){
+  if(!RUN||$('#run').hidden)return;const it=RUN.items[RUN.i],nx=RUN.items[RUN.i+1],P=!!RUN.pausedAt;
+  $('#run').innerHTML=`<div class="rn-top"><button class="rn-x" data-a="rmin" aria-label="나가기 (작은 창으로)">${SVGI.min}<span>나가기</span></button><div class="rn-tt"><b>🔁 ${esc(RUN.rn)}</b><small>${RUN.i+1} / ${RUN.items.length} 활동</small></div><button class="rn-x rn-xr" data-a="rx" aria-label="루틴 종료">✕</button></div>
+<div class="rn-pg" aria-hidden="true">${RUN.items.map((q,k)=>`<i class="${k<RUN.i?(RUN.log[k]&&RUN.log[k].st=='skip'?'s':'d'):k==RUN.i?'c':''}"></i>`).join('')}</div>
+<div class="rn-mid${P?' paused':''}"><div class="rn-time" id="rnT" aria-live="off">--:--</div><div class="rn-ic">${it.e||'☑️'}</div><div class="rn-nm">${esc(it.n)}</div>
+<div class="rn-bt"><button class="rn-b rn-ok" data-a="rdone" aria-label="완료하고 다음 활동">${SVGI.chk}</button><button class="rn-b" data-a="rpause" aria-label="${P?'다시 시작':'일시정지'}">${P?SVGI.ply:SVGI.pau}</button><button class="rn-b" data-a="rskip" aria-label="건너뛰기">${SVGI.skp}</button></div>
+<p class="rn-end" id="rnE"></p><p class="rn-plan">계획 ${tf(it.s)} ~ ${tf(it.f)} (${dur(it.m)})</p></div>
+<p class="rn-nx">${nx?`다음 · ${nx.e||'☑️'} ${esc(nx.n)} (${dur(nx.m)})`:'마지막 활동이에요'}</p>
+<div class="rn-cf" id="rcf" hidden><div class="rn-cfb" role="alertdialog" aria-label="루틴을 종료할까요?"><p>루틴을 종료할까요?</p><div class="acts end"><button class="btn" data-a="rcfno">취소</button><button class="btn pri" data-a="rcfok">종료</button></div></div></div>`;
+  tick();
+}
+function drawFlt(){if(!RUN)return;const it=RUN.items[RUN.i];$('#flt').className='flt c-'+fpos();$('#flt').innerHTML=`<span class="fi">${it.e||'☑️'}</span><span class="fx"><small>${esc(RUN.rn)}</small><b id="fT">--:--</b></span>`}
+function tick(){
+  if(!RUN)return;const it=RUN.items[RUN.i],plan=it.m*60000,el=cElapsed(),rem=plan-el,ov=rem<0;
+  const txt=ov?'+'+hms(-rem):hms(Math.ceil(rem/1000)*1000);
+  const T=$('#rnT');if(T&&T.textContent!==txt){T.textContent=txt;T.classList.toggle('over',ov)}
+  const F=$('#fT');if(F&&F.textContent!==txt){F.textContent=(RUN.pausedAt?'❚❚ ':'')+txt;F.classList.toggle('over',ov)}
+  const E=$('#rnE');if(E){const s=RUN.pausedAt?'일시정지 중 · 다시 누르면 이어서 측정해요':ov?`예정 종료 ${clk(now()+rem)} · ${hms(-rem)} 초과`:`예정 종료 ${clk(now()+rem)}`;if(E.textContent!==s)E.textContent=s}
+}
+function drawSummary(r){
+  const tot=r.log.reduce((q,i)=>q+(i.st=='skip'?0:i.act),0),pl=r.log.reduce((q,i)=>q+i.plan,0);
+  $('#run').hidden=false;document.body.style.overflow='hidden';
+  $('#run').innerHTML=`<div class="rn-top"><span></span><div class="rn-tt"><b>🔁 ${esc(r.rn)}</b><small>실행 기록</small></div><button class="rn-x rn-xr" data-a="rclose" aria-label="닫기">✕</button></div>
+<div class="rn-sum"><div class="rn-ic">🎉</div><h2>루틴을 끝냈어요!</h2><p>실제 ${hms(tot)} · 계획 ${dur(pl)}</p>
+<ul class="cfl">${r.log.map(i=>`<li><b>${i.e||'☑️'} ${esc(i.n)}</b><small>계획 ${dur(i.plan)} · ${i.st=='skip'?'건너뜀':'실제 '+hms(i.act)}${i.st=='done'&&i.act>i.plan*60000?' (초과 '+hms(i.act-i.plan*60000)+')':''}</small></li>`).join('')}</ul>
+<p class="hint">계획표의 시간은 그대로예요. 실제 시간은 따로 기록했어요.</p><button class="btn pri" data-a="rclose" style="width:100%;margin-top:6px">확인</button></div>`;
+}
+/* 플로팅 창: 네 모서리 고정, 드래그 후 가장 가까운 모서리로 */
+function fpos(){try{const v=localStorage.getItem('planner.fpos');return['tl','tr','bl','br'].includes(v)?v:'br'}catch(e){return'br'}}
+let FD=null;
+$('#flt').addEventListener('pointerdown',e=>{const el=$('#flt');FD={x:e.clientX,y:e.clientY,m:false,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault()});
+$('#flt').addEventListener('pointermove',e=>{if(!FD||e.pointerId!=FD.id)return;const dx=e.clientX-FD.x,dy=e.clientY-FD.y;if(!FD.m&&Math.hypot(dx,dy)<8)return;FD.m=true;const el=$('#flt');el.style.transition='none';el.style.transform=`translate(${dx}px,${dy}px)`});
+function fEnd(e,cancel){if(!FD||e.pointerId!=FD.id)return;const el=$('#flt'),m=FD.m;FD=null;
+  if(!m){el.style.transform='';if(!cancel)runView('full');return}
+  const r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,c=(cy<innerHeight/2?'t':'b')+(cx<innerWidth/2?'l':'r');
+  try{localStorage.setItem('planner.fpos',c)}catch(x){}
+  el.className='flt c-'+c;el.style.transform='';const r2=el.getBoundingClientRect();
+  el.style.transform=`translate(${r.left-r2.left}px,${r.top-r2.top}px)`;void el.offsetWidth;el.style.transition='transform .25s cubic-bezier(.2,.8,.2,1)';el.style.transform='';
+  setTimeout(()=>{el.style.transition=''},280);
+}
+$('#flt').addEventListener('pointerup',e=>fEnd(e,false));
+$('#flt').addEventListener('pointercancel',e=>fEnd(e,true));
+$('#flt').addEventListener('keydown',e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();runView('full')}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+(()=>{const d=new Date();cal={y:d.getFullYear(),m:d.getMonth()};render();if(RUN)runView(RUN.view=='float'?'float':'full')})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
