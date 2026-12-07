@@ -264,6 +264,20 @@ button.lk{color:var(--pr);font-size:14px;font-weight:600;padding:4px 0 8px;text-
 .flt.c-bl,.flt.c-br{bottom:calc(150px + env(safe-area-inset-bottom,0px))}
 .flt.c-tl,.flt.c-bl{left:12px}
 .flt.c-tr,.flt.c-br{right:12px}
+/* D-Day */
+.ddb{display:flex;gap:8px;overflow-x:auto;margin:-2px -16px 12px;padding:3px 16px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ddb::-webkit-scrollbar{display:none}
+.ddc{flex:none;display:flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:var(--r);background:var(--cbg);border:var(--bw) solid var(--bc);box-shadow:var(--shb);text-align:left;max-width:210px;color:var(--tx);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+.ddc .dde{font-size:24px;line-height:1}
+.ddt{display:flex;flex-direction:column;min-width:0}
+.ddt small{font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ddt b{font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--pr);white-space:nowrap}
+.ddc.td{background:var(--pbg);border-color:transparent}.ddc.td small,.ddc.td b{color:var(--on)}
+.ddc.past b{color:var(--mu)}
+.ddl{font-size:13px;color:var(--pr);margin-left:4px;font-variant-numeric:tabular-nums}
+.ddp{display:flex;align-items:center;gap:6px;font-size:11.5px;line-height:1.25;color:var(--mu);flex:none;padding:4px 2px 4px 6px}
+.ddp input{width:22px;height:22px;accent-color:var(--pr);flex:none}
+.cfr input[type=date]{flex:1;min-width:0;border:var(--bw) solid var(--bc);background:var(--ib);color:var(--tx);border-radius:var(--rs);padding:8px 10px;font:inherit}
 textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;outline:0}
 @media (max-width:420px){.pgs{gap:8px}.dt h1{font-size:19px}.eg{grid-template-columns:repeat(7,1fr)}}
 
@@ -384,7 +398,7 @@ let db={};try{db=JSON.parse(localStorage.getItem(K))||{}}catch(e){try{localStora
 try{if(!localStorage.getItem('planner.bak0')&&localStorage.getItem(K))localStorage.setItem('planner.bak0',localStorage.getItem(K))}catch(e){}
 let meta={fav:[],rt:[],memo:{},U:[],R:[]};
 try{const m=JSON.parse(localStorage.getItem(MK));if(m&&typeof m=='object')meta={...meta,...m}}catch(e){}
-['fav','rt','U','R'].forEach(k=>{if(!Array.isArray(meta[k]))meta[k]=[]});if(!meta.memo||typeof meta.memo!='object')meta.memo={};if(!meta.runs||typeof meta.runs!='object'||Array.isArray(meta.runs))meta.runs={};
+['fav','rt','U','R','dd'].forEach(k=>{if(!Array.isArray(meta[k]))meta[k]=[]});if(!meta.memo||typeof meta.memo!='object')meta.memo={};if(!meta.runs||typeof meta.runs!='object'||Array.isArray(meta.runs))meta.runs={};
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=k=>{const[a,b,c]=k.split('-').map(Number);return new Date(a,b-1,c)};
@@ -427,7 +441,7 @@ function rDay(){
   const d=parse(cur),T=key(new Date()),x=get(cur),ps=[...x.p].sort((a,b)=>a.s-b.s||a.f-b.f);
   const old=$('#nt')?$('#nt').value:'';
   $('#day').innerHTML=`
-<div class="dh"><button class="ib" data-a="step" data-n="-1" aria-label="이전 날">‹</button><div class="dt"><h1>${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일</h1><p>${DAYS[d.getDay()]}요일${cur==T?'<span class="bg">오늘</span>':''}</p></div><button class="ib" data-a="step" data-n="1" aria-label="다음 날">›</button></div>
+${ddBar()}<div class="dh"><button class="ib" data-a="step" data-n="-1" aria-label="이전 날">‹</button><div class="dt"><h1>${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일</h1><p>${DAYS[d.getDay()]}요일${cur==T?'<span class="bg">오늘</span>':''}</p></div><button class="ib" data-a="step" data-n="1" aria-label="다음 날">›</button></div>
 ${cur!=T?'<div class="acts" style="justify-content:center"><button class="btn" data-a="today">오늘로 이동</button></div>':''}
 ${hero(x)}
 ${(x.t.length||x.p.length)&&tipOn()?'<div class="tip">👆 밀면 삭제 · 길게 누르면 메뉴<button data-a="tipok">알겠어요</button></div>':''}
@@ -453,7 +467,7 @@ function openAct(k,id){const x=get(cur),i=(k=='t'?x.t:x.p).find(z=>z.id==id);if(
   $('#bd').innerHTML=`<div class="sht"><h3>${esc(((i.e||'')+' '+i.n).trim())}</h3><button class="ib" data-a="x" aria-label="닫기">✕</button></div>`+sheetList([['ed','✎','수정','',q],...(k=='p'?[['fv',isFav(i)?'☆':'⭐',isFav(i)?'즐겨찾기 해제':'즐겨찾기에 추가','',q]]:[]),['rm','🗑','<span style="color:var(--dn)">삭제</span>','되돌리기로 복구할 수 있어요',q]]);showM()}
 document.addEventListener('pointerdown',e=>{
   if(view!='day'||!$('#ov').hidden||!e.target.closest)return;
-  if(!e.target.closest('#day')||e.target.closest('input,textarea,select'))return;
+  if(!e.target.closest('#day')||e.target.closest('input,textarea,select,.ddb'))return;
   const r=e.target.closest('.sw .row');
   G={x:e.clientX,y:e.clientY,r,dx:0,ax:null,id:e.pointerId,lp:r?setTimeout(()=>{if(G&&!G.ax){const k=r.dataset.k,id=r.dataset.id;G=null;sup=1;setTimeout(()=>sup=0,700);openAct(k,id)}},500):0};
 });
@@ -552,7 +566,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('input',e=>{
   if(e.target.id!='ce')return;
   const m=e.target.value.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u);
-  if(m){if(R&&$('#ri')){const it=R.items.find(i=>i.id==R.ei);if(it){it.e=m[0];drawRI()}$('#eg').hidden=true}else if(M){M.e=m[0];sync()}}e.target.value='';
+  if(m){if(R&&$('#ri')){const it=R.items.find(i=>i.id==R.ei);if(it){it.e=m[0];drawRI()}$('#eg').hidden=true}else if($('#ddn')){DD.e=m[0];$('#dde').textContent=m[0];$('#eg').hidden=true}else if(M){M.e=m[0];sync()}}e.target.value='';
 });
 document.addEventListener('click',e=>{if(sup){sup=0;e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('pointerdown',()=>{sup=0},true);
@@ -565,6 +579,10 @@ document.addEventListener('click',e=>{
     case'v':view=a.v;if(view=='cal'){const d=parse(cur);cal={y:d.getFullYear(),m:d.getMonth()}}render();window.scrollTo(0,0);break;
     case'step':go(+a.n);break;
     case'fab':openAdd();break;
+    case'ddo':openDD(a.id);break;
+    case'ddsv':ddSave();break;
+    case'ddm':DD.m=a.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x==b));ddPrev();break;
+    case'ddx':{const id=DD&&DD.id;ask('D-Day를 삭제할까요?',()=>{meta.dd=meta.dd.filter(x=>x.id!=id);save();render();toast('D-Day를 삭제했어요.')})}break;
     case'rstart':runStart(a.g);break;
     case'rdone':runNext('done');break;
     case'rskip':runNext('skip');break;
@@ -630,7 +648,7 @@ document.addEventListener('click',e=>{
     case'exp':exp();break;
     case'imp':$('#fi').click();break;
     case'ep':$('#eg').hidden=!$('#eg').hidden;break;
-    case'pe':if(R){const it=R.items.find(i=>i.id==R.ei);if(it){it.e=a.e;drawRI()}$('#eg').hidden=true;break}M.e=a.e;sync();$('#eg').hidden=true;break;
+    case'pe':if($('#ddn')){DD.e=a.e;$('#dde').textContent=a.e||'📅';$('#eg').hidden=true;break}if(R){const it=R.items.find(i=>i.id==R.ei);if(it){it.e=a.e;drawRI()}$('#eg').hidden=true;break}M.e=a.e;sync();$('#eg').hidden=true;break;
     case'ch':if(!M.rt)M.act=a.w;sync();pos();break;
     case'sv':{
       if(M.rt){if(hardErr())return;const P={rt:M.rt,s:M.s,am:alGet()},N=curN(),L=others();if(ovList(N,L).length)return openConflict(P,N,L);commitPlan(P,N,[]);break}
@@ -731,6 +749,7 @@ document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset
 function rMore(){
   const d=parse(cur),L=(a,e,n,s)=>`<li class="row"><button class="tx" style="text-align:left" data-a="${a}" data-id="${e.id}"><span>${n}</span>${s?`<small>${s}</small>`:''}</button><button class="ib sm" data-a="${a=='fa'?'fe':'re'}" data-id="${e.id}" aria-label="수정">✎</button><button class="ib sm" data-a="${a=='fa'?'fx':'rx'}" data-id="${e.id}" aria-label="삭제">✕</button></li>`;
   $('#cal').innerHTML=`<div class="dh"><div class="dt" style="text-align:left"><h1>관리</h1></div></div>
+<section><div class="sh"><h2>📅 D-Day</h2><button class="btn pri" data-a="ddo">＋ 추가</button></div><ul>${ddSorted().map(x=>{const I=ddInfo(x),dt=parse(x.d);return`<li class="row ddr"><span class="ic" style="display:inline-flex;align-items:center;justify-content:center">${x.e||'📅'}</span><button class="tx" data-a="ddo" data-id="${x.id}"><span>${esc(x.n)} <b class="ddl">${I.lab}</b></span><small>${dt.getFullYear()}.${pad(dt.getMonth()+1)}.${pad(dt.getDate())} (${DAYS[dt.getDay()]})${I.ann?' 시작 · '+I.next:''}</small></button><label class="ddp"><input type="checkbox" data-dp="${x.id}"${x.pin?' checked':''}><span>메인에<br>표시</span></label></li>`}).join('')||'<li class="em">시험, 생일, 여행 같은 날을 추가해 보세요.</li>'}</ul><p class="hint">‘메인에 표시’를 체크한 D-Day는 일정 화면 맨 위에 보여요.</p></section>
 <section><div class="sh"><h2>🎨 테마</h2></div>${themeUI()}</section>
 <section><div class="sh"><h2>⭐ 즐겨찾기</h2><button class="btn pri" data-a="fn">＋ 추가</button></div><ul>${meta.fav.map(f=>L('fa',f,(f.e||'☑️')+' '+esc(f.n),'')).join('')||'<li class="em">계획을 길게 눌러 ‘즐겨찾기에 추가’를 고르거나, 추가 버튼으로 등록하세요.</li>'}</ul><p class="hint">누르면 ${d.getMonth()+1}월 ${d.getDate()}일 계획표에 추가합니다. 시간은 저장되지 않습니다.</p></section>
 <section><div class="sh"><h2>🔁 루틴</h2><button class="btn pri" data-a="rnew">＋ 만들기</button></div><ul>${meta.rt.map(r=>L('ra',r,'🔁 '+esc(r.n),r.items.length+'개 계획, 총 '+dur(r.items.reduce((q,i)=>q+i.m,0)))).join('')||'<li class="em">여러 계획을 묶은 루틴을 만들어 보세요.</li>'}</ul><p class="hint">누르면 ${d.getMonth()+1}월 ${d.getDate()}일 계획표에 추가할 수 있습니다.</p></section>
@@ -779,7 +798,7 @@ function openPick(f){
 }
 function okDb(o){return o&&typeof o=='object'&&!Array.isArray(o)&&Object.entries(o).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&v&&Array.isArray(v.t)&&Array.isArray(v.p)&&v.t.every(i=>i&&typeof i.n=='string'&&typeof i.id=='string')&&v.p.every(i=>i&&typeof i.n=='string'&&typeof i.id=='string'&&Number.isFinite(i.s)&&Number.isFinite(i.f)))}
 async function exp(){
-  const j=JSON.stringify({app:'planner',v:1,at:new Date().toISOString(),db,meta:{fav:meta.fav,rt:meta.rt,memo:meta.memo,runs:meta.runs},theme:(()=>{try{return JSON.parse(localStorage.getItem('planner.theme'))}catch(e){return null}})()},null,1),f='planner-backup-'+key(new Date())+'.json';
+  const j=JSON.stringify({app:'planner',v:1,at:new Date().toISOString(),db,meta:{fav:meta.fav,rt:meta.rt,memo:meta.memo,runs:meta.runs,dd:meta.dd},theme:(()=>{try{return JSON.parse(localStorage.getItem('planner.theme'))}catch(e){return null}})()},null,1),f='planner-backup-'+key(new Date())+'.json';
   try{const d=window.claude&&await claude.use('downloads');if(d){await d.save({filename:f,data:j});return}}catch(e){if(e&&e.code=='declined')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([j],{type:'application/json'}));a.download=f;a.click();toast('백업 파일을 내보냈습니다.');
 }
@@ -790,7 +809,7 @@ function imp(f){
     const m=o.meta||{},fv=Array.isArray(m.fav)?m.fav.filter(x=>x&&typeof x.n=='string'&&x.id):[],rt=Array.isArray(m.rt)?m.rt.filter(x=>x&&typeof x.n=='string'&&x.id&&Array.isArray(x.items)&&x.items.every(i=>i&&typeof i.n=='string'&&Number.isFinite(i.m))):[];
     const go=()=>{try{
     localStorage.setItem('planner.prev',JSON.stringify({db,meta}));
-    db=o.db;meta={fav:fv,rt:rt,memo:m.memo&&typeof m.memo=='object'&&!Array.isArray(m.memo)?m.memo:{},U:[],R:[],ts:{},runs:m.runs&&typeof m.runs=='object'&&!Array.isArray(m.runs)?m.runs:(meta.runs||{})};save();render();toast('복원했습니다.')}catch(e){toast('복원하지 못했습니다. 저장 공간을 확인하세요.')}};ask('백업 파일로 복원하면 현재 데이터가 덮어써집니다. 계속할까요? 현재 데이터는 이 브라우저에 한 번 자동 보관됩니다.',go,'복원');
+    db=o.db;meta={fav:fv,rt:rt,memo:m.memo&&typeof m.memo=='object'&&!Array.isArray(m.memo)?m.memo:{},U:[],R:[],ts:{},dd:Array.isArray(m.dd)?m.dd.filter(x=>x&&x.id&&typeof x.n=='string'&&/^\d{4}-\d\d-\d\d$/.test(x.d)):(meta.dd||[]),runs:m.runs&&typeof m.runs=='object'&&!Array.isArray(m.runs)?m.runs:(meta.runs||{})};save();render();toast('복원했습니다.')}catch(e){toast('복원하지 못했습니다. 저장 공간을 확인하세요.')}};ask('백업 파일로 복원하면 현재 데이터가 덮어써집니다. 계속할까요? 현재 데이터는 이 브라우저에 한 번 자동 보관됩니다.',go,'복원');
   }catch(e){toast('복원하지 못했습니다. 올바른 백업 파일인지 확인하세요. 기존 데이터는 그대로입니다.')}};
   r.readAsText(f);
 }
@@ -815,6 +834,50 @@ document.addEventListener('pointerup',()=>{
 });
 /* ===== 루틴 실행 타이머 =====
    계획 데이터(db)는 시간을 절대 바꾸지 않음. 진행 상태는 planner.run, 실행 기록은 meta.runs에 따로 저장 */
+/* ===== D-Day (meta.dd: {id,n,e,d:'YYYY-MM-DD',pin,m:'dd'|'ann'}) =====
+   dd: 그날까지 남은 날(D-n / D-Day / D+n), ann: 기념일처럼 시작일을 1일째로 세기 */
+let DD=null;
+const today0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const ddN=k=>Math.round((parse(k)-today0())/864e5);
+const ddL=n=>n>0?'D-'+n:n==0?'D-Day':'D+'+(-n);
+function ddInfo(x,mode){
+  const m=(mode||x.m)=='ann'?'ann':'dd',n=ddN(x.d);
+  if(m=='ann'&&n<=0){const k=1-n,s=parse(x.d),t=today0(),yr=t.getFullYear()-s.getFullYear(),yearly=yr>0&&t.getMonth()==s.getMonth()&&t.getDate()==s.getDate();
+    let nx=Math.ceil(k/100)*100;if(nx==k)nx+=100;
+    return{ann:1,k,today:k%100==0||yearly,lab:yearly?`🎉 ${yr}주년`:k%100==0?`🎉 ${k}일`:`${k}일째`,next:`${nx}일까지 ${nx-k}일`,ord:(k%100==0||yearly)?-1:1,key:nx-k}}
+  return{ann:0,n,today:n==0,past:n<0,lab:m=='ann'?'시작 '+ddL(n):ddL(n),ord:n==0?-1:n<0?2:0,key:n<0?-n:n};
+}
+function ddSorted(){return meta.dd.map(x=>[x,ddInfo(x)]).sort((a,b)=>(a[1].ord-b[1].ord)||(a[1].key-b[1].key)).map(v=>v[0])}
+function ddBar(){const L=ddSorted().filter(x=>x.pin);if(!L.length)return'';
+  return`<div class="ddb" role="list" aria-label="D-Day">${L.map(x=>{const I=ddInfo(x);return`<button class="ddc${I.today?' td':''}${I.past?' past':''}" role="listitem" data-a="ddo" data-id="${x.id}"><span class="dde">${x.e||'📅'}</span><span class="ddt"><small>${esc(x.n)}</small><b>${I.lab}</b></span></button>`}).join('')}</div>`}
+function openDD(id){
+  const it=id&&meta.dd.find(x=>x.id==id);M=null;R=null;DD={id:it?it.id:'',e:it?it.e||'':'',m:it&&it.m=='ann'?'ann':'dd'};
+  $('#bd').innerHTML=`<div class="sht"><h3>D-Day ${it?'수정':'추가'}</h3><button class="ib" data-a="x" aria-label="닫기">✕</button></div>
+<div class="fr"><button class="ic big" id="dde" data-a="ep" aria-label="아이콘 선택">${DD.e||'📅'}</button><input id="ddn" value="${it?esc(it.n):''}" placeholder="이름 (예: 기말고사, 사귄 날)" maxlength="40" autocomplete="off"></div>${egr()}
+<div class="cfr"><span>세는 방식</span><div class="seg">${[['dd','D-Day 세기'],['ann','기념일 세기']].map(([v,l])=>`<button class="${DD.m==v?'on':''}" data-a="ddm" data-v="${v}">${l}</button>`).join('')}</div></div>
+<label class="cfr"><span id="ddlb">날짜</span><input type="date" id="ddd" value="${it?it.d:key(new Date())}"></label>
+<p class="hint" id="ddv" style="margin:8px 0 2px;line-height:1.55"></p>
+<label class="al" style="margin:10px 0 4px"><input type="checkbox" id="ddpin"${!it||it.pin?' checked':''}> 메인 화면 상단에 표시</label>
+<p class="er" id="er"></p><div class="acts end">${it?'<button class="btn" data-a="ddx" style="color:var(--dn);margin-right:auto">삭제</button>':''}<button class="btn" data-a="x">취소</button><button class="btn pri" data-a="ddsv">저장</button></div>`;
+  showM();ddPrev();if(!it)$('#ddn').focus();
+}
+function ddPrev(){
+  const v=$('#ddd')&&$('#ddd').value,e=$('#ddv');if(!e)return;$('#ddlb').textContent=DD.m=='ann'?'시작한 날':'날짜';
+  const how=DD.m=='ann'?'시작한 날을 1일째로 세요. 예: 사귄 날, 다이어트 시작, 반려동물 온 날':'그날까지 남은 날을 세요. 당일은 D-Day, 다음 날부터 D+1이에요. 예: 시험, 생일, 여행';
+  if(!/^\d{4}-\d\d-\d\d$/.test(v||'')){e.innerHTML=how;return}
+  const I=ddInfo({d:v},DD.m),c='style="color:var(--pr)"';
+  const now=I.ann?`오늘이 <b ${c}>${I.k}일째</b>예요 · ${I.next} 남았어요`:DD.m=='ann'?`아직 시작 전이에요 · <b ${c}>${ddL(I.n)}</b>`:`오늘 기준 <b ${c}>${ddL(I.n)}</b>${I.n>0?` · ${I.n}일 남았어요`:I.n<0?` · ${-I.n}일 지났어요`:' · 바로 오늘이에요'}`;
+  e.innerHTML=now+'<br><small>'+how+'</small>';
+}
+function ddSave(){
+  const n=$('#ddn').value.trim(),d=$('#ddd').value;
+  if(!n){$('#er').textContent='이름을 입력하세요.';$('#ddn').focus();return}
+  if(!/^\d{4}-\d\d-\d\d$/.test(d)){$('#er').textContent='날짜를 골라 주세요.';return}
+  let it=DD.id&&meta.dd.find(x=>x.id==DD.id);if(!it){it={id:uid()};meta.dd.push(it)}
+  it.n=n;it.e=DD.e;it.d=d;it.m=DD.m;it.pin=$('#ddpin').checked;save();closeM();render();toast(`“${n}” ${ddInfo(it).lab}${it.pin?' · 메인에 표시돼요':''}`);
+}
+document.addEventListener('input',e=>{if(e.target.id=='ddd')ddPrev()});
+document.addEventListener('change',e=>{const id=e.target.dataset&&e.target.dataset.dp;if(!id)return;const x=meta.dd.find(q=>q.id==id);if(!x)return;x.pin=e.target.checked;save();toast(x.pin?`“${x.n}” 메인에 표시해요`:`“${x.n}” 메인에서 숨겼어요`)});
 const RK='planner.run';let RUN=null,RT=null;
 try{RUN=JSON.parse(localStorage.getItem(RK))}catch(e){RUN=null}
 if(RUN&&(!Array.isArray(RUN.items)||!RUN.items.length||!Number.isFinite(RUN.start)))RUN=null;
