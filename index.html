@@ -552,7 +552,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('input',e=>{
   if(e.target.id!='ce')return;
   const m=e.target.value.match(/\p{Extended_Pictographic}(\uFE0F|\u200D\p{Extended_Pictographic}|[\u{1F3FB}-\u{1F3FF}])*/u);
-  if(m){M.e=m[0];sync()}e.target.value='';
+  if(m){if(R&&$('#ri')){const it=R.items.find(i=>i.id==R.ei);if(it){it.e=m[0];drawRI()}$('#eg').hidden=true}else if(M){M.e=m[0];sync()}}e.target.value='';
 });
 document.addEventListener('click',e=>{if(sup){sup=0;e.preventDefault();e.stopPropagation()}},true);
 document.addEventListener('pointerdown',()=>{sup=0},true);
@@ -621,7 +621,7 @@ document.addEventListener('click',e=>{
     case'ra':view='day';render();openRA(a.id);break;
     case'ria':R.items.push({id:uid(),n:'',e:'',v:10,u:'m'});drawRI();break;
     case'rid':R.items=R.items.filter(i=>i.id!=a.id);drawRI();break;
-    case'rie':R.ei=a.id;$('#eg').hidden=false;break;
+    case'rie':{R.ei=a.id;const it=R.items.find(i=>i.id==a.id);$('#egl').textContent=`“${it&&it.n.trim()?it.n.trim():'이 활동'}” 아이콘을 골라 주세요`;$('#eg').hidden=false;$('#eg').scrollIntoView({block:'nearest',behavior:'smooth'});break}
     case'rsv':{const n=R.n.trim(),its=R.items.map(i=>({id:uid(),n:i.n.trim(),e:i.e,m:mins(i),u:i.u})),tot=its.reduce((q,i)=>q+i.m,0);
       const er=!n?'루틴 이름을 입력하세요.':!its.length?'세부 계획을 하나 이상 추가하세요.':its.some(i=>!i.n)?'세부 계획 이름을 모두 입력하세요.':its.some(i=>i.m<1)?'소요 시간은 1분 이상이어야 합니다.':tot>1439?'총 소요 시간이 24시간을 넘을 수 없습니다.':'';
       if(er){$('#er').textContent=er;break}
@@ -750,7 +750,7 @@ function calAdd(ps,k){
   a.href=u;a.download='planner-'+k+'.ics';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);
   toast('캘린더 화면에서 “추가”를 눌러 주세요.');
 }
-const egr=()=>`<div id="eg" hidden><div class="eg">${EM.map(e=>`<button data-a="pe" data-e="${e}">${e}</button>`).join('')}</div><div class="fr"><button class="btn" data-a="pe" data-e="">기본 ☑️</button></div></div>`;
+const egr=()=>`<div id="eg" hidden><p class="hint" id="egl" style="margin:4px 0 6px"></p><div class="eg">${EM.map(e=>`<button data-a="pe" data-e="${e}">${e}</button>`).join('')}</div><div class="fr"><input id="ce" placeholder="이모지 직접 입력" autocomplete="off"><button class="btn" data-a="pe" data-e="">기본 ☑️</button></div></div>`;
 function rtotal(){$('#rtot').textContent='총 소요 시간 '+dur(R.items.reduce((q,i)=>q+mins(i),0))}
 function drawRI(){
   $('#ri').innerHTML=R.items.map(i=>`<li class="row ri-row" data-id="${i.id}"><button class="dg" aria-label="순서 변경">☰</button><button class="ic" data-a="rie" data-id="${i.id}" aria-label="아이콘">${i.e||'☑️'}</button><input data-f="n" value="${esc(i.n)}" placeholder="계획 이름" maxlength="80"><input data-f="v" class="nm" type="number" min="1" step="any" inputmode="decimal" value="${esc(i.v)}" aria-label="소요 시간"><select data-f="u" aria-label="단위"><option value="m"${i.u=='m'?' selected':''}>분</option><option value="h"${i.u=='h'?' selected':''}>시간</option></select><button class="ib sm" data-a="rid" data-id="${i.id}" aria-label="삭제">✕</button></li>`).join('')||'<li class="em">세부 계획을 추가하세요.</li>';
