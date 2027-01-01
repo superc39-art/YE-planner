@@ -333,6 +333,13 @@ small.sun,.wd.sun{color:var(--dn)}small.sat{color:var(--pr)}
 .thcn{flex:1;display:flex;flex-direction:column;min-width:0}.thcn small{color:var(--mu);font-size:11.5px}
 .thgo{color:var(--pr);font-size:13px;white-space:nowrap}
 #thw .thg{margin-bottom:8px}
+/* 업데이트 소식 */
+.nws{border:var(--bw) solid var(--bc);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;background:var(--cbg)}
+.nwh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.nwh b{font-size:16px}.nwh small{color:var(--mu);font-size:12.5px}
+.nwt{font-size:13.5px;font-weight:700;margin:10px 0 4px}
+.nws ul{padding-left:18px;list-style:disc}
+.nws li{font-size:14px;line-height:1.5;margin:2px 0}
 textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;outline:0}
 @media (max-width:420px){.pgs{gap:8px}.dt h1{font-size:19px}.eg{grid-template-columns:repeat(7,1fr)}}
 
@@ -548,7 +555,7 @@ function confetti(){
   const cs=['#3182f6','#f5b70a','#e5484d','#30a46c','#8e4ec6','#7fb2ff'],P=Array.from({length:150},()=>({x:W/2+(Math.random()-.5)*W*.2,y:Hh*.42,vx:(Math.random()-.5)*W*.028,vy:-(Math.random()*.026+.008)*Hh,s:(5+Math.random()*5)*q,c:cs[Math.random()*cs.length|0],r:Math.random()*6,vr:(Math.random()-.5)*.4}));
   let f=0;(function t(){x.clearRect(0,0,W,Hh);P.forEach(p=>{p.vy+=Hh*.0008;p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.globalAlpha=Math.max(0,1-f/120);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<120)requestAnimationFrame(t);else c.remove()})();
 }
-function closeM(){if(CH){CH=0;$('#ov').hidden=true;M=null;R=null;rest(meta.U,meta.R);toast('새 계획 저장을 취소했어요');return}$('#ov').hidden=true;M=null;R=null}
+function closeM(){if($('.nws')&&$('#bd .nws'))newsMark();if(CH){CH=0;$('#ov').hidden=true;M=null;R=null;rest(meta.U,meta.R);toast('새 계획 저장을 취소했어요');return}$('#ov').hidden=true;M=null;R=null}
 const col=(w,a)=>`<div class="wh" data-w="${w}"><div class="pad"></div>${a.map(t=>`<div class="it">${t}</div>`).join('')}<div class="pad"></div></div>`;
 function openM(k,id,pre){
   const x=get(cur),it=id&&(k=='f'?meta.fav:k=='t'?x.t:x.p).find(i=>i.id==id),isP=k=='p';
@@ -635,6 +642,8 @@ document.addEventListener('click',e=>{
     case'v':view=a.v;if(view=='cal'){const d=parse(cur);cal={y:d.getFullYear(),m:d.getMonth()}}render();window.scrollTo(0,0);break;
     case'step':go(+a.n);break;
     case'fab':openAdd();break;
+    case'nwok':newsMark();closeM();break;
+    case'nwall':openNews(true);break;
     case'tho':openThemes();break;
     case'swk':meta.set.wk=+a.v;save();render();break;
     case'ssnd':meta.set.snd=a.v=='1';save();render();if(meta.set.snd){audioOn();chime()}break;
@@ -839,6 +848,7 @@ function rMore(){
 <div class="cfr"><span>타이머 알림음</span><div class="seg">${[[1,'켜기'],[0,'끄기']].map(([v,l])=>`<button class="${(meta.set.snd?1:0)==v?'on':''}" data-a="ssnd" data-v="${v}">${l}</button>`).join('')}</div></div>
 <div class="cfr"><span>테마</span><button class="thcur" data-a="tho">${(()=>{const{t,c}=applyTheme(),v=t.id=='base'?DEF:thVars(t,c);return`<span class="tpm sm" style="${esc(vstr(v))}"><span class="c1"><i></i></span><b class="p"></b></span><span class="thcn"><b>${t.n}</b><small>${t.e}</small></span><span class="thgo">바꾸기 ›</span>`})()}</button></div>
 </section>
+<section><div class="sh"><h2>📋 업데이트 내역</h2><button class="btn" data-a="nwall">보기</button></div><p class="hint" style="margin:0">최근 업데이트: ${CHANGELOG[0].d} · ${esc(CHANGELOG[0].t)}</p></section>
 <section><div class="sh"><h2>백업과 복원</h2></div><p class="hint" style="margin:0 0 10px">${meta.bk.last?`마지막 백업: ${clk2(meta.bk.last)} (${bkDays()==0?"오늘":bkDays()+"일 전"})`:"아직 백업한 적이 없어요. 기록은 이 폰에만 저장돼요."}</p><div class="acts"><button class="btn" data-a="exp">백업 파일 내보내기</button><button class="btn" data-a="imp">백업 파일 불러오기</button><input type="file" id="fi" accept=".json,application/json" hidden></div><p class="hint">모든 날짜의 기록, 즐겨찾기, 루틴, 메모를 JSON 파일로 저장합니다. 복원하면 현재 데이터가 덮어써집니다.</p></section>`;
 }
 const ALO=[[0,'정시'],[5,'5분 전'],[10,'10분 전'],[15,'15분 전'],[30,'30분 전'],[60,'1시간 전']];
@@ -1117,6 +1127,32 @@ let AC=null;
 function audioOn(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){}}
 function chime(){if(!meta.set.snd)return;try{audioOn();if(!AC)return;const t0=AC.currentTime;[[880,0],[1175,.18],[1568,.36]].forEach(([f,dt])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(.28,t0+dt+.02);g.gain.exponentialRampToValueAtTime(.001,t0+dt+.5);o.connect(g).connect(AC.destination);o.start(t0+dt);o.stop(t0+dt+.55)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(e){}}
 document.addEventListener('pointerdown',()=>{if(RUN)audioOn()},{passive:true});
+/* ===== 업데이트 소식 카드 =====
+   CHANGELOG 맨 앞에 새 항목을 넣으면, 앱을 켰을 때 아직 안 본 소식을 카드로 한 번 보여줌.
+   형식: {v:'고유 버전', d:'표시 날짜', t:'제목', n:[새 기능], i:[개선], f:[버그 수정], w:[알아둘 점]} */
+const CHANGELOG=[
+{v:'2027-01-01b',d:'2027.01.01',t:'큰 업데이트',
+ n:['📆 반복 일정: 계획을 만들 때 요일을 고르면 그 요일마다 자동으로 들어가요','🔁 루틴 자동 배치: 루틴에 요일과 시작 시간을 정하면 자동으로 들어가요 (겹치면 안내)','📥 할 일 넘기기: 못 끝낸 할 일을 내일로, 어제 것을 오늘로','⏱️ 지금 진행 중인 계획에 ‘지금’ 표시','🔔 루틴 타이머가 끝나면 알림음 (설정에서 끌 수 있어요)','💾 오래 백업을 안 하면 알려줘요','📅 캘린더에 D-Day 아이콘','↕️ 체크리스트를 길게 눌러 위·아래로 옮기기','📋 업데이트 소식 카드 (지금 보고 있는 이 카드!)'],
+ i:['주간 화면에 날마다 주요 일정·D-Day·완료율','주 시작 요일을 일/월 중에서 고르기 (주간·캘린더 같이)','관리 탭 정리: 테마는 ‘바꾸기’로 따로 열려요','모든 테마에서 글씨가 더 또렷하게'],
+ f:['밤에 켜 둔 채 자정이 지나면 어제 날짜에 머물던 문제'],
+ w:['알림음은 앱이 켜져 있을 때만 나고, 무음 모드에서는 안 들릴 수 있어요','반복 일정은 그 날짜를 열 때 계획표에 들어가요']}
+];
+const NK='planner.seen';
+function newsHTML(list){return list.map(c=>`<div class="nws"><div class="nwh"><b>${esc(c.t)}</b><small>${esc(c.d)}</small></div>${[['✨ 새 기능',c.n],['🛠 개선',c.i],['🐞 버그 수정',c.f],['⚠️ 알아둘 점',c.w]].filter(s=>s[1]&&s[1].length).map(([h,a])=>`<p class="nwt">${h}</p><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>`).join('')}
+function openNews(all){
+  let seen='';try{seen=localStorage.getItem(NK)||''}catch(e){}
+  const ix=CHANGELOG.findIndex(c=>c.v==seen),list=all?CHANGELOG:CHANGELOG.slice(0,ix<0?Math.min(CHANGELOG.length,3):ix);if(!list.length)return;
+  M=null;R=null;$('#bd').innerHTML=`<div class="sht"><h3>📋 ${all?'업데이트 내역':'업데이트 소식'}</h3><button class="ib" data-a="nwok" aria-label="닫기">✕</button></div>${all?'':'<p class="hint" style="margin:-4px 0 10px">앱이 새로워졌어요. 바뀐 점을 먼저 확인해 보세요.</p>'}${newsHTML(list)}<div class="acts end"><button class="btn pri" data-a="nwok">확인했어요</button></div>`;showM();
+}
+function newsMark(){try{localStorage.setItem(NK,CHANGELOG[0].v)}catch(e){}}
+function newsCheck(){
+  let seen=null;try{seen=localStorage.getItem(NK)}catch(e){return}
+  if(seen==CHANGELOG[0].v)return;
+  const used=Object.keys(db).length||meta.rt.length||meta.dd.length||meta.fav.length;
+  if(!used){newsMark();return}            // 처음 쓰는 사람에겐 띄우지 않음
+  if(RUN&&RUN.view=='full')return;        // 루틴 실행 중이면 다음에
+  openNews(false);
+}
 /* ④ 백업 알림: 한 번도 안 했으면 3일, 그 뒤로는 14일마다. '나중에'는 3일 쉼 */
 const DAYMS=864e5;
 function clk2(ms){const d=new Date(ms);return`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`}
@@ -1126,7 +1162,7 @@ function bkDue(){const b=meta.bk,has=Object.keys(db).length||meta.rt.length||met
 function bkCard(){if(!bkDue())return'';const n=bkDays();
   return`<div class="bkc" role="status"><span class="bki">💾</span><div class="bkt"><b>${n==null?'아직 백업한 적이 없어요':`마지막 백업 후 ${n}일 지났어요`}</b><small>기록은 이 폰에만 저장돼요. 앱을 지우거나 폰을 바꾸면 사라질 수 있어요.</small><div class="bka"><button class="btn pri" data-a="bkgo">지금 백업하기</button><button class="btn" data-a="bklater">나중에</button></div></div></div>`}
 function bkDone(){meta.bk.last=Date.now();delete meta.bk.nag;save();render()}
-(()=>{const d=new Date();cal={y:d.getFullYear(),m:d.getMonth()};render();if(RUN)runView(RUN.view=='float'?'float':'full')})();
+(()=>{const d=new Date();cal={y:d.getFullYear(),m:d.getMonth()};render();if(RUN)runView(RUN.view=='float'?'float':'full');setTimeout(newsCheck,350)})();
 </script>
 <script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}</script>
