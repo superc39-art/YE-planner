@@ -343,6 +343,8 @@ small.sun,.wd.sun{color:var(--dn)}small.sat{color:var(--pr)}
 .nwt{font-size:13.5px;font-weight:700;margin:10px 0 4px}
 .nws ul{padding-left:18px;list-style:disc}
 .nws li{font-size:14px;line-height:1.5;margin:2px 0}
+.sndn{flex:1;font-size:14px}.sndn small{color:var(--mu);font-size:12px}
+.thc .thsn{font-size:10.5px;color:var(--mu);margin-top:1px}
 textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--ln);background:var(--sf);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit;outline:0}
 @media (max-width:420px){.pgs{gap:8px}.dt h1{font-size:19px}.eg{grid-template-columns:repeat(7,1fr)}}
 
@@ -664,6 +666,7 @@ document.addEventListener('click',e=>{
     case'nwall':openNews(true);break;
     case'tho':openThemes();break;
     case'swk':meta.set.wk=+a.v;save();render();break;
+    case'sndtest':audioOn();chime(true);break;
     case'ssnd':meta.set.snd=a.v=='1';save();render();if(meta.set.snd){audioOn();chime()}break;
     case'rpx':{const q=meta.rep.find(z=>z.id==a.id);ask(`“${q?esc(q.n):''}” 반복을 중지할까요?<br><small style="color:var(--mu)">이미 계획표에 들어간 일정은 그대로 남아요.</small>`,()=>{meta.rep=meta.rep.filter(z=>z.id!=a.id);save();render();toast('반복을 중지했어요.')},'중지')}break;
     case'rpstop':{const x=get(cur),i=x.p.find(z=>z.id==a.id);if(i&&i.rp){meta.rep=meta.rep.filter(z=>z.id!=i.rp);save();closeM();render();toast('이후 반복을 중지했어요.')}}break;
@@ -690,7 +693,7 @@ document.addEventListener('click',e=>{
     case'rcfok':runFinish('ended');break;
     case'rclose':$('#run').hidden=true;$('#run').innerHTML='';document.body.style.overflow='';break;
     case'thm':setTheme('mode',a.v);break;
-    case'tset':setTheme('id',a.v);if(a.v=='custom')openCustom();break;
+    case'tset':setTheme('id',a.v);if(meta.set.snd&&$('#thw')){audioOn();chime(true)}if(a.v=='custom')openCustom();break;
     case'cfo':openCustom();break;
     case'cfA':{const{P,N,L}=CF,A=planAdj(L,N),ov=ovList(N,L),ex=A.ch.filter(c=>!ov.some(o=>o.id==c.id));if(ex.length)cascadeAsk('A',A,ex);else commitPlan(P,N,A.ch);break}
     case'cfB':{const{P,N,L}=CF,B=planPush(L,N);if(!B.ok)break;if(B.ch.length)cascadeAsk('B',B,B.ch);else commitPlan(P,B.N,[]);break}
@@ -832,7 +835,7 @@ function rWeek(){
   $('#cal').innerHTML=h+'</ul><p class="hint">날짜를 누르면 그 날 계획표로 이동해요. 오른쪽 %는 할 일과 계획을 합친 완료율이에요.</p>';
 }
 function themeUI(){const{t,m,c}=applyTheme();
-  const card=x=>{const v=x.id=='base'?DEF:thVars(x,c);return`<button class="thc${t.id==x.id?' on':''}" data-a="tset" data-v="${x.id}" aria-pressed="${t.id==x.id}"><div class="tpm" style="${esc(vstr(v))}"><div class="c1"><i></i>Aa 가</div><b class="p"></b><span class="l"></span></div><span class="thn"><b>${x.n}</b>${x.x?'<em>추가</em>':''}</span><small>${x.e}</small></button>`};
+  const card=x=>{const v=x.id=='base'?DEF:thVars(x,c);return`<button class="thc${t.id==x.id?' on':''}" data-a="tset" data-v="${x.id}" aria-pressed="${t.id==x.id}"><div class="tpm" style="${esc(vstr(v))}"><div class="c1"><i></i>Aa 가</div><b class="p"></b><span class="l"></span></div><span class="thn"><b>${x.n}</b>${x.x?'<em>추가</em>':''}</span><small>${x.e}</small><small class="thsn">🔔 ${(THSND[x.id]||THSND.base).d}</small></button>`};
   return`${t.id=='base'?`<div class="seg" role="radiogroup" aria-label="화면 모드">${[['system','시스템'],['light','☀️ 라이트'],['dark','🌙 다크']].map(([v,l])=>`<button role="radio" aria-checked="${m==v}" class="${m==v?'on':''}" data-a="thm" data-v="${v}">${l}</button>`).join('')}</div>`:''}
 <p class="hint" style="margin:10px 0 0"><b style="color:var(--tx)">${t.n}</b> · ${t.d}${t.id=='custom'?' <button class="btn" style="padding:4px 10px;margin-left:6px" data-a="cfo">편집</button>':''}</p>
 <div class="thg">${THEMES.map(card).join('')}${card(CUST)}</div>`}
@@ -864,6 +867,7 @@ function rMore(){
 <section><div class="sh"><h2>⚙️ 설정</h2></div>
 <div class="cfr"><span>주 시작 요일</span><div class="seg">${[[0,'일요일'],[1,'월요일']].map(([v,l])=>`<button class="${meta.set.wk==v?'on':''}" data-a="swk" data-v="${v}">${l}</button>`).join('')}</div></div>
 <div class="cfr"><span>타이머 알림음</span><div class="seg">${[[1,'켜기'],[0,'끄기']].map(([v,l])=>`<button class="${(meta.set.snd?1:0)==v?'on':''}" data-a="ssnd" data-v="${v}">${l}</button>`).join('')}</div></div>
+<div class="cfr"><span>알림음 소리</span><span class="sndn">${(THSND[document.documentElement.dataset.st]||THSND.base).d} <small>(테마에 맞춰 바뀌어요)</small></span><button class="btn" data-a="sndtest" style="padding:6px 10px;font-size:13px;flex:none">🔊 들어보기</button></div>
 <div class="cfr"><span>테마</span><button class="thcur" data-a="tho">${(()=>{const{t,c}=applyTheme(),v=t.id=='base'?DEF:thVars(t,c);return`<span class="tpm sm" style="${esc(vstr(v))}"><span class="c1"><i></i></span><b class="p"></b></span><span class="thcn"><b>${t.n}</b><small>${t.e}</small></span><span class="thgo">바꾸기 ›</span>`})()}</button></div>
 </section>
 <section><div class="sh"><h2>📋 업데이트 내역</h2><button class="btn" data-a="nwall">보기</button></div><p class="hint" style="margin:0">최근 업데이트: ${CHANGELOG[0].d} · ${esc(CHANGELOG[0].t)}</p></section>
@@ -1143,12 +1147,46 @@ setInterval(()=>{if(view!='day')return;const T=cur==key(new Date()),n=nowMin();d
 /* ===== 타이머 알림음 ===== */
 let AC=null;
 function audioOn(){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state=='suspended')AC.resume()}catch(e){}}
-function chime(){if(!meta.set.snd)return;try{audioOn();if(!AC)return;const t0=AC.currentTime;[[880,0],[1175,.18],[1568,.36]].forEach(([f,dt])=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t0+dt);g.gain.linearRampToValueAtTime(.28,t0+dt+.02);g.gain.exponentialRampToValueAtTime(.001,t0+dt+.5);o.connect(g).connect(AC.destination);o.start(t0+dt);o.stop(t0+dt+.55)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(e){}}
+/* 테마별 알림음: 소리 파일 없이 Web Audio로 합성.
+   형식 {w:파형(sine|triangle|square|sawtooth), n:[[주파수Hz, 시작초, 길이초, 세기(0~1, 생략 시 .3), 끝주파수(미끄러짐, 생략 가능)]], lp:저역필터Hz(선택), d:'설명'}
+   새 테마를 추가하면 THSND에도 같은 아이디로 소리를 넣을 것. 없으면 base 소리 */
+const THSND={
+ base:{d:'맑은 세 음 띵동',w:'sine',n:[[880,0,.5],[1175,.18,.5],[1568,.36,.6]]},
+ flat:{d:'깔끔한 두 음',w:'sine',n:[[660,0,.25],[990,.16,.45]]},
+ skeuo:{d:'탁상 종',w:'triangle',n:[[1318,0,1.2,.35],[2637,0,.8,.12],[1318,.5,1,.2]]},
+ neu:{d:'말랑한 낮은 팝',w:'sine',n:[[523,0,.35,.35],[659,.2,.5,.3]]},
+ glass:{d:'유리잔 부딪히는 소리',w:'sine',n:[[1568,0,1,.22],[1583,0,1,.18],[2093,.22,1,.18]]},
+ clay:{d:'통통 튀는 방울',w:'triangle',n:[[392,0,.18,.35],[523,.12,.18,.35],[784,.24,.35,.35]]},
+ material:{d:'안드로이드풍 두 음',w:'sine',n:[[784,0,.3],[1046,.2,.5]]},
+ brutal:{d:'삑삑 경고음',w:'square',n:[[440,0,.12,.18],[440,.2,.12,.18],[660,.4,.22,.18]]},
+ bento:{d:'마림바',w:'triangle',n:[[659,0,.3,.35],[784,.15,.3,.35],[988,.3,.5,.35]]},
+ dark:{d:'낮고 부드러운 알림',w:'sine',n:[[440,0,.5,.3],[660,.25,.7,.25]]},
+ liquid:{d:'물방울',w:'sine',n:[[1400,0,.18,.3,700],[1100,.22,.2,.25,550]]},
+ y2k:{d:'8비트 게임 효과음',w:'square',n:[[523,0,.09,.15],[659,.08,.09,.15],[784,.16,.09,.15],[1046,.24,.3,.15]]},
+ minimal:{d:'짧은 한 음',w:'sine',n:[[880,0,.35,.25]]},
+ pastel:{d:'오르골',w:'triangle',n:[[1046,0,.5,.25],[1318,.18,.5,.25],[1568,.36,.5,.25],[2093,.54,.8,.22]]},
+ luxury:{d:'깊은 차임',w:'sine',n:[[392,0,1.4,.3],[587,.25,1.3,.25],[784,.5,1.5,.22]]},
+ neon:{d:'신스 전자음',w:'sawtooth',lp:1800,n:[[440,0,.12,.2],[554,.1,.12,.2],[659,.2,.12,.2],[880,.3,.4,.2]]},
+ aurora:{d:'은은하게 퍼지는 화음',w:'sine',n:[[523,0,1.4,.18],[784,.08,1.4,.16],[1046,.16,1.4,.14]]},
+ xmas:{d:'징글벨',w:'triangle',n:[[659,0,.18,.3],[659,.22,.18,.3],[659,.44,.42,.3],[2637,.44,.5,.08],[3136,.5,.5,.06]]},
+ scrap:{d:'우쿨렐레 튕기는 소리',w:'triangle',n:[[523,0,.25,.35],[659,.09,.25,.3],[784,.18,.4,.3]]},
+ beige:{d:'칼림바',w:'sine',n:[[587,0,.6,.3],[880,.14,.6,.25],[740,.3,.8,.22]]}
+};
+function chime(force){if(!meta.set.snd&&!force)return;try{audioOn();if(!AC)return;
+  const id=document.documentElement.dataset.st||'base',S=THSND[id]||THSND.base,t0=AC.currentTime+.02;
+  let out=AC.destination;if(S.lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=S.lp;f.connect(AC.destination);out=f}
+  S.n.forEach(([fq,dt,len,gv,f2])=>{const o=AC.createOscillator(),g=AC.createGain(),a=t0+dt;o.type=S.w||'sine';o.frequency.setValueAtTime(fq,a);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a+len);
+    g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(gv||.3,a+.015);g.gain.exponentialRampToValueAtTime(.0008,a+len);o.connect(g).connect(out);o.start(a);o.stop(a+len+.05)})}catch(e){}
+  if(!force)try{navigator.vibrate&&navigator.vibrate([180,90,180])}catch(e){}}
 document.addEventListener('pointerdown',()=>{if(RUN)audioOn()},{passive:true});
 /* ===== 업데이트 소식 카드 =====
    CHANGELOG 맨 앞에 새 항목을 넣으면, 앱을 켰을 때 아직 안 본 소식을 카드로 한 번 보여줌.
    형식: {v:'고유 버전', d:'표시 날짜', t:'제목', n:[새 기능], i:[개선], f:[버그 수정], w:[알아둘 점]} */
 const CHANGELOG=[
+{v:'2027-01-01-sound',d:'2027.01.01',t:'테마별 알림음',
+ n:['🔔 루틴 타이머 알림음이 테마마다 달라져요 (크리스마스는 징글벨, Y2K는 8비트 게임 소리, 파스텔은 오르골…)','🔊 관리 탭 ⚙️ 설정에서 ‘들어보기’로 미리 들을 수 있어요'],
+ i:['테마 바꾸기 화면에 테마별 소리 이름이 보이고, 고르면 소리를 살짝 들려줘요'],
+ w:['무음 모드에서는 소리가 안 날 수 있어요']},
 {v:'2027-01-01-theme',d:'2027.01.01',t:'이번 주 새 테마',
  n:['🎄 크리스마스 — 눈 내리는 전나무 숲에 빨간 리본과 금빛 장식','📒 스크랩북 — 모눈 종이에 스티커·마스킹테이프로 꾸민 다이어리 느낌','☕ 밀레니얼 베이지 — 크림·샌드 톤으로 차분하고 여백 많은 스타일'],
  w:['관리 탭 ⚙️ 설정 → 테마 ‘바꾸기’에서 골라 보세요']},
